@@ -253,8 +253,10 @@ export default function JourneyCanvas({ activeId, flat, zoomed, paused, tourEnab
       ctx.lineWidth = 3;
       ctx.strokeStyle = colors.background;
       ctx.fillStyle = color;
-      ctx.strokeText(text, x, y);
-      ctx.fillText(text, x, y);
+      const half = ctx.measureText(text).width / 2 + 3;
+      const safeX = Math.min(Math.max(x, half), width - half);
+      ctx.strokeText(text, safeX, y);
+      ctx.fillText(text, safeX, y);
     };
 
     const tracePath = (points: GeoPoint[], g: Layout, f: number) => {

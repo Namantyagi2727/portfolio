@@ -4,7 +4,7 @@ import { caseStudies } from "@/lib/data";
 import { COVERS } from "@/lib/illustration-tokens";
 import SectionLabel from "./SectionLabel";
 import ProjectMetric from "./ProjectMetric";
-import PrismRoutingMotif from "./PrismRoutingMotif";
+import PrismFailoverDemo from "./PrismFailoverDemo";
 
 const prism = caseStudies.find((c) => c.slug === "prism")!;
 const overviewFigure = prism.figures?.find((f) => f.id === "FIG. 03");
@@ -21,7 +21,7 @@ const previewMetrics = PREVIEW_METRIC_VALUES.map(
 
 export default function PrismPreview() {
   return (
-    <article className="flex flex-col">
+    <article id="project-prism" className="flex flex-col scroll-mt-24">
       <div
         className="rounded-lg overflow-hidden mb-5"
         style={{ background: COVERS.prism.surface }}
@@ -38,7 +38,7 @@ export default function PrismPreview() {
           </div>
         )}
         <div className="p-5">
-          <PrismRoutingMotif />
+          <PrismFailoverDemo />
         </div>
       </div>
 

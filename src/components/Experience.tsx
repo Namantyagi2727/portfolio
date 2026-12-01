@@ -8,7 +8,7 @@ import JourneyCanvas from "./JourneyCanvas";
 import SectionLabel from "./SectionLabel";
 
 // Recent/relevant roles get full detail; the 2023 roles compress to a dense row.
-const FEATURED_COUNT = 6;
+const FEATURED_COUNT = 3;
 
 function Stamp({ role, active, onFly }: { role: Role; active: boolean; onFly: (id: JourneyStopId) => void }) {
   const stop = journeyStops.find((s) => s.id === role.stopId);
@@ -29,7 +29,7 @@ function Stamp({ role, active, onFly }: { role: Role; active: boolean; onFly: (i
       className={`inline-flex -rotate-3 flex-col items-center rounded-[3px] border-[1.5px] px-1.5 py-0.5 font-mono text-[11px] font-semibold transition-colors ${color}`}
     >
       {stop.code}
-      {remote && <span className="text-[7px] font-medium tracking-[0.12em]">REMOTE</span>}
+      {remote && <span className="text-[9px] font-medium tracking-[0.12em]">REMOTE</span>}
     </button>
   );
 }
@@ -81,7 +81,7 @@ export default function Experience() {
                 >
                   <div className="pt-0.5">
                     <Stamp role={role} active={isActive} onFly={setActiveId} />
-                    <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.12em] text-muted">
+                    <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
                       Entry {String(experiences.length - i).padStart(2, "0")}
                     </p>
                   </div>
@@ -139,18 +139,29 @@ export default function Experience() {
                   <div
                     key={role.company}
                     data-role={role.company}
-                    className="grid grid-cols-[64px_1fr] gap-x-4 py-2"
+                    className="grid grid-cols-[64px_1fr] gap-x-4 py-1"
                   >
                     <div>
                       <Stamp role={role} active={activeRole === role.company} onFly={setActiveId} />
                     </div>
-                    <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 min-w-0">
-                      <p className="text-sm text-foreground">
-                        <span className="font-medium">{role.title}</span>
-                        <span className="text-muted"> · {role.company}</span>
-                      </p>
-                      <p className="text-xs font-mono text-muted flex-shrink-0">{role.period}</p>
-                    </div>
+                    <details className="group min-w-0">
+                      <summary className="flex min-h-11 cursor-pointer list-none flex-col justify-center gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                        <p className="text-sm text-foreground">
+                          <span className="font-medium">{role.title}</span>
+                          <span className="text-muted"> · {role.company}</span>
+                          <span className="ml-2 text-xs text-accent group-open:hidden">Details</span>
+                        </p>
+                        <p className="text-xs font-mono text-muted flex-shrink-0">{role.period}</p>
+                      </summary>
+                      <ul className="mt-1 mb-2 flex flex-col gap-1.5">
+                        {role.description.map((point) => (
+                          <li key={point} className="text-sm text-muted leading-relaxed">
+                            {point}
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="mb-2 font-mono text-[11px] text-muted leading-relaxed">{role.tags.join(" · ")}</p>
+                    </details>
                   </div>
                 ))}
               </div>

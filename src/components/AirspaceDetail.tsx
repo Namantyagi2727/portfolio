@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { caseStudies } from "@/lib/data";
 import { COVERS } from "@/lib/illustration-tokens";
-import SectionLabel from "./SectionLabel";
+import CaseStudyTicket from "./CaseStudyTicket";
 import ProjectMetric from "./ProjectMetric";
 import Figure from "./Figure";
 import ExpandableDiagram from "./ExpandableDiagram";
@@ -15,10 +15,7 @@ const streamFigure = airspace.figures?.find((f) => f.kind === "diagram");
 export default function AirspaceDetail() {
   return (
     <article className="py-12">
-      <SectionLabel
-        label={`Case Study / ${airspace.caseNumber}`}
-        meta={`${airspace.category} · ${airspace.year}`}
-      />
+      <CaseStudyTicket study={airspace} />
 
       <h1 className="text-3xl sm:text-4xl font-medium tracking-tight text-foreground mb-6">
         {airspace.title}

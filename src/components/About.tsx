@@ -22,10 +22,9 @@ export default function About() {
           </div>
         )}
 
-        <p className="text-xl sm:text-2xl leading-relaxed text-foreground max-w-2xl mb-4">
-          {personalInfo.shortBio}
-        </p>
-        <div className="flex items-center gap-2 text-sm text-muted mb-10">
+        <div className="mt-8 grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_380px]">
+        <div>
+        <div className="flex items-center gap-2 text-sm text-muted mb-8">
           <MapPin size={14} />
           {personalInfo.location}
         </div>
@@ -68,8 +67,12 @@ export default function About() {
 
         <div className="border-t border-border pt-8">
           <p className="font-mono text-xs uppercase tracking-widest text-muted mb-4">Away from the keyboard</p>
-          <p className="text-sm text-muted leading-relaxed max-w-2xl mb-6">{awayFromKeyboard}</p>
+          <p className="text-sm text-muted leading-relaxed max-w-2xl">{awayFromKeyboard}</p>
+        </div>
+        </div>
+        <div className="lg:pt-1">
           <PassportStamps />
+        </div>
         </div>
       </div>
     </section>

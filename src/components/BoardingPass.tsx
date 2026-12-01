@@ -11,7 +11,7 @@ export default function BoardingPass({ stop, compact = false }: { stop: JourneyS
       }`}
     >
       <div className="min-w-0 px-3.5 pt-3 pb-3">
-        <div className="flex justify-between gap-2 font-mono text-[9px] uppercase tracking-[0.14em] text-muted mb-1.5">
+        <div className="flex justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted mb-1.5">
           <span>Boarding pass</span>
           {!compact && <span>Naman Tyagi</span>}
         </div>
@@ -45,17 +45,17 @@ export default function BoardingPass({ stop, compact = false }: { stop: JourneyS
 
         <div className={`grid gap-x-3 gap-y-1.5 text-xs leading-snug ${compact ? "" : "grid-cols-[1.2fr_1fr]"}`}>
           <div>
-            <span className="block font-mono text-[9px] uppercase tracking-[0.1em] text-muted mb-px">{stop.city}</span>
+            <span className="block font-mono text-[11px] uppercase tracking-[0.1em] text-muted mb-px">{stop.city}</span>
             {stop.summary}
           </div>
           {!compact && (
             <div>
-              <span className="block font-mono text-[9px] uppercase tracking-[0.1em] text-muted mb-px">Class</span>
+              <span className="block font-mono text-[11px] uppercase tracking-[0.1em] text-muted mb-px">Class</span>
               {stop.passClass}
             </div>
           )}
           <div>
-            <span className="block font-mono text-[9px] uppercase tracking-[0.1em] text-muted mb-px">When</span>
+            <span className="block font-mono text-[11px] uppercase tracking-[0.1em] text-muted mb-px">When</span>
             {stop.when}
           </div>
         </div>
@@ -74,7 +74,7 @@ export default function BoardingPass({ stop, compact = false }: { stop: JourneyS
 
       {stop.remote && (
         <span
-          className={`absolute font-mono text-[9px] font-semibold tracking-[0.14em] text-accent-secondary border-[1.5px] border-accent-secondary rounded-[3px] px-1.5 py-0.5 -rotate-[7deg] ${
+          className={`absolute font-mono text-[11px] font-semibold tracking-[0.14em] text-accent-secondary border-[1.5px] border-accent-secondary rounded-[3px] px-1.5 py-0.5 -rotate-[7deg] ${
             compact ? "right-[54px] bottom-2.5" : "right-[72px] bottom-3"
           }`}
         >

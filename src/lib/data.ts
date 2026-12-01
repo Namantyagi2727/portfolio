@@ -766,7 +766,7 @@ export const hero = {
   // One combined metadata line — previously split across a separate
   // metaTop block and a metaSecondary block below the headline, with
   // "New York" repeated even though Brooklyn already establishes it.
-  meta: ["N / 2026", "Brooklyn, NY", "MS Computer Science · NYU Tandon, 2026"],
+  meta: ["Brooklyn, NY", "MS Computer Science · NYU Tandon, 2026"],
   // Each line renders whitespace-nowrap at up to 9vw — keep every line at
   // 16 characters or fewer so it still fits a 390px-wide phone.
   statement: ["I build software", "and AI systems", "that operate on", "real-world data."],
@@ -919,3 +919,29 @@ export const roadTrip: { city: string; lat: number; lng: number }[] = [
 ];
 
 export const offDutyStamps = ["Badminton", "Tennis", "Chess", "Next trip"];
+
+// Shown inside the matching paper in Research, so each result is stated once.
+export type ModelCard = {
+  href: string;
+  task: string;
+  model: string;
+  data: string;
+  limits: string;
+};
+
+export const modelCards: ModelCard[] = [
+  {
+    href: "https://doi.org/10.1155/hbe2/8902875",
+    task: "Interpret user input inside a CBT-based serious game",
+    model: "AI model compared against a BERT-based baseline",
+    data: "~10,000 annotated text samples",
+    limits: "Pilot-scale study with preliminary results",
+  },
+  {
+    href: "https://ieeexplore.ieee.org/document/10463239",
+    task: "Recognize American Sign Language from images",
+    model: "Convolutional neural network",
+    data: "Color and skeleton-plotted image datasets",
+    limits: "Focused on how preprocessing affects recognition across varied backgrounds",
+  },
+];

@@ -82,6 +82,7 @@ function collectBlocks(roots: Element[]): Block[] {
     const node = el as HTMLElement | SVGElement;
     const style = getComputedStyle(node);
     if (style.display === "none" || style.visibility === "hidden" || style.position === "fixed") return;
+    if (node.hasAttribute("data-swarm-keep")) return;
     const rect = node.getBoundingClientRect();
     const tag = el.tagName.toLowerCase();
 
