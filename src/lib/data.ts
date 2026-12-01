@@ -36,6 +36,21 @@ export type Experience = {
 
 export const experiences: Experience[] = [
   {
+    // Shown as Stealth on the site and LinkedIn; never name the company or its products here.
+    title: "Backend AI Engineer",
+    company: "Stealth",
+    period: "Sep 2026 – Present",
+    location: "Remote",
+    description: [
+      "Lead the backend team's day-to-day work since November 2026: backlog and weekly tracking, task assignment, code reviews, and progress updates to leadership.",
+      "Restored 334 missing API routes in a Django REST fleet-management backend by tracing the regression through git history, unblocking the team's product demos.",
+      "Added EPA 2025 and UK 2026 waste emission-factor datasets to a greenhouse-gas calculator, with importer validation and tests that reject malformed or repeated imports.",
+      "Moved hard-coded Django secrets into environment configuration with fail-fast startup and CI support, and standardized the test suite with identical test counts before and after.",
+      "Co-led the company's DNS and email migration: removed 13 conflicting DNS records, kept web and mail running through a registrar transfer, and cut email over with a rollback plan.",
+    ],
+    tags: ["Python", "Django", "Django REST Framework", "GitHub Actions", "DNS"],
+  },
+  {
     title: "Computer Vision Researcher",
     company: "FAMS Lab, NYU Tandon",
     stopId: "newyork",
@@ -314,6 +329,75 @@ export const projects: Project[] = [
     description:
       "Cloud + blockchain hybrid file storage and verification system. Files stored on cloud with cryptographic proofs anchored on Ethereum for tamper-proof verification.",
     tags: ["Blockchain", "Ethereum", "Cloud", "Solidity", "AWS"],
+  },
+];
+
+export type Hackathon = {
+  name: string;
+  event: string;
+  date: string;
+  place: "In person, New York" | "Online";
+  result?: string;
+  summary: string;
+  evidence: string;
+  myPart: string;
+  stack: string[];
+  stopId: JourneyStopId | null;
+  links: { label: string; href: string }[];
+};
+
+// Facts come from each repo's README and git history; results only where awarded.
+export const hackathons: Hackathon[] = [
+  {
+    name: "Elsewhere",
+    event: "Ground Truth: The Live Agents Hackathon (You.com)",
+    date: "Nov 14, 2026",
+    place: "In person, New York",
+    result: "1st Place Overall, out of 54 participants",
+    summary:
+      "Finds every real version of a startup idea on the live web, in other industries and countries too, and reports who is thriving, pivoted or shut down, with every quote checked against its source page.",
+    evidence: "82% of company quotes (28 of 34) found verbatim on their source page across two recorded demo runs.",
+    myPart: "Connected the frontend to the backend for live search, replays and deep dives, and kept the alive-today check on pages the agent actually retrieved.",
+    stack: ["Python", "FastAPI", "You.com APIs", "Server-sent events", "JavaScript"],
+    stopId: "newyork",
+    links: [
+      { label: "Live demo", href: "https://elsewhere-8t65.onrender.com" },
+      { label: "Video", href: "https://youtu.be/t6nW4qDTuVg" },
+      { label: "GitHub", href: "https://github.com/arnabd1999/Hackathon-elsewhere" },
+      { label: "Devpost", href: "https://devpost.com/software/elsewhere-of2s16" },
+    ],
+  },
+  {
+    name: "Shadow Market",
+    event: "Gemini 4 NYC Hackathon",
+    date: "Nov 21, 2026",
+    place: "In person, New York",
+    summary:
+      "A live pitch room: one laptop listens to the judges while six AI specialists research the pitch, and the founder's laptop gets an answer card for each judge question.",
+    evidence: "About 5 seconds from a judge's question to the founder's answer card, measured live with real voices and venue noise.",
+    myPart: "Built the backend: pitch-end detection, verified judge questions, and fast answer cards (52 of the project's 69 commits).",
+    stack: ["Python", "Gemini", "Speech-to-text", "Web agents"],
+    stopId: "newyork",
+    links: [
+      { label: "Video", href: "https://youtu.be/J-CM9RrJbDA" },
+      { label: "GitHub", href: "https://github.com/Namantyagi2727/shadow-market" },
+    ],
+  },
+  {
+    name: "TrustGate",
+    event: "Toggle Wars (Flagsmith), Track 2: AI Agents and Feature Flags",
+    date: "Nov 26–29, 2026",
+    place: "Online",
+    summary:
+      "Finds which feature-flag change broke an AI agent by replaying the release in a sandbox, then reverts only that flag after a human approves the exact fix.",
+    evidence: "12 of 12 automated eval runs named the right culprit; each repair reverted 1 flag instead of the 4–5 a global rollback would.",
+    myPart: "Built the approval gate (single-use, audited approvals), the repair-and-verify orchestrator, local-model support, and the eval bench.",
+    stack: ["Python", "Flagsmith", "Ollama", "MCP"],
+    stopId: null,
+    links: [
+      { label: "Video", href: "https://youtu.be/auRecGqIVq4" },
+      { label: "GitHub", href: "https://github.com/arnabdas1999/TrustGate" },
+    ],
   },
 ];
 
