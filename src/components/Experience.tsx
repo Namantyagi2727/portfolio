@@ -8,7 +8,7 @@ import JourneyCanvas from "./JourneyCanvas";
 import SectionLabel from "./SectionLabel";
 
 // Recent/relevant roles get full detail; the 2023 roles compress to a dense row.
-const FEATURED_COUNT = 5;
+const FEATURED_COUNT = 6;
 
 function Stamp({ role, active, onFly }: { role: Role; active: boolean; onFly: (id: JourneyStopId) => void }) {
   const stop = journeyStops.find((s) => s.id === role.stopId);

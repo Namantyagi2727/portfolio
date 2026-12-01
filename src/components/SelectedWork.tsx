@@ -2,6 +2,7 @@ import { featuredProjects } from "@/lib/data";
 import SectionLabel from "./SectionLabel";
 import PrismPreview from "./PrismPreview";
 import ProjectPreview from "./ProjectPreview";
+import Hackathons from "./Hackathons";
 import OtherProjects from "./OtherProjects";
 
 // Featured gallery = the four projects that together show the breadth of the
@@ -22,6 +23,7 @@ export default function SelectedWork() {
             <ProjectPreview key={project.slug} project={project} />
           ))}
         </div>
+        <Hackathons />
         <OtherProjects />
       </div>
     </section>

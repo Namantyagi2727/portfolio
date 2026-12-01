@@ -4,6 +4,7 @@ import {
   education,
   experiences,
   featuredProjects,
+  hackathons,
   journeyStops,
   personalInfo,
   projects,
@@ -65,7 +66,7 @@ const CURRENT_WORDS = new Set(["now", "current", "currently", "today", "present"
 const BM25_K1 = 1.2;
 const BM25_B = 0.25;
 const SYNONYM_WEIGHT = 0.6;
-const CURRENT_BOOST = 1.5;
+const CURRENT_BOOST = 3;
 const MIN_SCORE = 1.5;
 const TEXT_MATCH_BONUS = 0.5;
 // A role's first bullet and a write-up's first sentence are its summary.
@@ -220,6 +221,22 @@ function buildDrafts(): Draft[] {
       lead: false,
       context: `publication paper publish ${publication.type} ${publication.title} ${publication.publisher}`,
     });
+  }
+
+  for (const hack of hackathons) {
+    for (const text of [hack.summary, hack.myPart]) {
+      drafts.push({
+        title: hack.name,
+        subtitle: `${hack.event} · ${hack.date}${hack.result ? ` · ${hack.result}` : ""}`,
+        text,
+        stopId: hack.stopId,
+        href: "/#hackathons",
+        source: "Hackathons",
+        current: false,
+        lead: text === hack.summary,
+        context: `hackathon project built ${hack.name} ${hack.event} ${hack.result ? `${hack.result} win won winner prize award` : ""} ${hack.stack.join(" ")}`,
+      });
+    }
   }
 
   drafts.push({
