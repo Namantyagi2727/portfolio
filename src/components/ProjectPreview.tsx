@@ -1,39 +1,9 @@
 import { ArrowUpRight } from "lucide-react";
 import type { FeaturedProject } from "@/lib/data";
 import { COVERS } from "@/lib/illustration-tokens";
+import PipelineCover from "./PipelineCover";
 import SectionLabel from "./SectionLabel";
 import ProjectMetric from "./ProjectMetric";
-
-// The cover is the project's real pipeline, stage by stage, straight from its
-// README — rendered as HTML text rather than an SVG so the labels stay crisp
-// and readable at phone widths instead of scaling down with a viewBox.
-function PipelineCover({ project }: { project: FeaturedProject }) {
-  const { on, onMuted, accent } = COVERS[project.slug];
-  const last = project.pipeline.length - 1;
-
-  return (
-    <ol aria-label={`${project.title} pipeline`} className="w-full max-w-xs mx-auto flex flex-col items-stretch">
-      {project.pipeline.map((stage, i) => {
-        const isLast = i === last;
-        return (
-          <li key={stage} className="flex flex-col items-center">
-            <span
-              className="w-full rounded-md border px-3 py-1.5 text-center font-mono text-xs"
-              style={{
-                color: isLast ? accent : on,
-                borderColor: isLast ? accent : `${onMuted}66`,
-                background: isLast ? `${accent}1F` : "transparent",
-              }}
-            >
-              {stage}
-            </span>
-            {!isLast && <span aria-hidden="true" className="block w-px h-3" style={{ background: onMuted }} />}
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
 
 // Same anatomy as PrismPreview (cover, label, title, summary, ≤2 metrics,
 // links) for featured projects whose depth lives in their GitHub README
@@ -42,7 +12,7 @@ export default function ProjectPreview({ project }: { project: FeaturedProject }
   const meta = [project.date, project.context].filter(Boolean).join(" · ");
 
   return (
-    <article className="flex flex-col">
+    <article id={`project-${project.slug}`} className="flex flex-col scroll-mt-24">
       <div
         className="rounded-lg overflow-hidden mb-5 p-6 sm:p-8 flex items-center"
         style={{ background: COVERS[project.slug].surface }}
