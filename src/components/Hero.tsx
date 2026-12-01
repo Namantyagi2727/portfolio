@@ -3,21 +3,18 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
-import { personalInfo, hero, journeyRoutes, journeyStops, type JourneyStopId } from "@/lib/data";
-import { greatCircleKm } from "@/lib/geo";
+import { Pause, Play } from "lucide-react";
+import { personalInfo, hero, hackathons, journeyStops, type JourneyStopId } from "@/lib/data";
+import { consumeJourneyRequest, JOURNEY_REQUEST_EVENT } from "@/lib/journey-events";
 import AskTheMap from "./AskTheMap";
 import BoardingPass from "./BoardingPass";
 import JourneyCanvas, { MAP_HEIGHT_RATIO, MAP_TOP_PADDING, type JourneySelectSource } from "./JourneyCanvas";
 
-const flights = journeyRoutes.filter((r) => !r.remote);
-const flownKm = flights.reduce(
-  (sum, r) =>
-    sum + greatCircleKm(journeyStops.find((s) => s.id === r.from)!, journeyStops.find((s) => s.id === r.to)!),
-  0,
-);
+const win = hackathons.find((h) => h.result)!;
 
 const DESKTOP_QUERY = "(min-width: 1024px)";
 const SWARM_PLAYED_KEY = "swarm-played";
+const FLY_HOLD_MS = 12000;
 
 function subscribeToDesktop(onChange: () => void) {
   const query = window.matchMedia(DESKTOP_QUERY);
@@ -32,6 +29,31 @@ export default function Hero() {
   const [zoomed, setZoomed] = useState(false);
   const [paused, setPaused] = useState(false);
   const [askOpen, setAskOpen] = useState(false);
+  const [flyHold, setFlyHold] = useState(false);
+  const [externalAsk, setExternalAsk] = useState<{ text: string; nonce: number } | null>(null);
+
+  useEffect(() => {
+    let holdTimer: ReturnType<typeof setTimeout>;
+    const handle = () => {
+      const request = consumeJourneyRequest();
+      if (!request) return;
+      if (request.fly) {
+        setActiveId(request.fly);
+        setZoomed(false);
+        setFlyHold(true);
+        clearTimeout(holdTimer);
+        holdTimer = setTimeout(() => setFlyHold(false), FLY_HOLD_MS);
+      }
+      if (request.ask) setExternalAsk({ text: request.ask, nonce: Date.now() });
+      if (request.replay) void runSwarm();
+    };
+    handle();
+    window.addEventListener(JOURNEY_REQUEST_EVENT, handle);
+    return () => {
+      clearTimeout(holdTimer);
+      window.removeEventListener(JOURNEY_REQUEST_EVENT, handle);
+    };
+  }, []);
   const isDesktop = useSyncExternalStore(
     subscribeToDesktop,
     () => window.matchMedia(DESKTOP_QUERY).matches,
@@ -56,12 +78,12 @@ export default function Hero() {
     return () => window.removeEventListener("resize", measure);
   }, [flat, isDesktop]);
 
-  const swarmButtonRef = useRef<HTMLButtonElement>(null);
   const stopSwarmRef = useRef<(() => void) | null>(null);
   const [swarmRunning, setSwarmRunning] = useState(false);
   const heroMountedRef = useRef(false);
 
   const runSwarm = async (auto = false) => {
+    if (stopSwarmRef.current) return;
     setSwarmRunning(true);
     const { startSwarm } = await import("@/lib/swarm-rebuild");
     if (!heroMountedRef.current) return;
@@ -69,7 +91,6 @@ export default function Hero() {
       () => {
         stopSwarmRef.current = null;
         setSwarmRunning(false);
-        if (!auto) swarmButtonRef.current?.focus({ preventScroll: true });
       },
       { auto },
     );
@@ -154,12 +175,13 @@ export default function Hero() {
               flat={flat}
               zoomed={zoomed}
               paused={paused}
-              tourEnabled={!askOpen && !swarmRunning}
+              tourEnabled={!askOpen && !swarmRunning && !flyHold}
               onSelect={selectStop}
             />
           </div>
 
           <div
+            data-swarm-keep
             inert={introHidden}
             className={`order-1 relative z-10 lg:w-[50%] transition-[opacity,transform] duration-400 ${
               introHidden ? "opacity-0 -translate-y-2.5 pointer-events-none" : ""
@@ -222,7 +244,7 @@ export default function Hero() {
                 href={personalInfo.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm text-muted hover:text-accent transition-colors"
+                className="inline-flex min-h-11 items-center text-sm text-muted hover:text-accent transition-colors"
               >
                 GitHub ↗
               </a>
@@ -230,13 +252,13 @@ export default function Hero() {
                 href={personalInfo.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm text-muted hover:text-accent transition-colors"
+                className="inline-flex min-h-11 items-center text-sm text-muted hover:text-accent transition-colors"
               >
                 LinkedIn ↗
               </a>
               <a
                 href={`mailto:${personalInfo.email}`}
-                className="text-sm text-muted hover:text-accent transition-colors"
+                className="inline-flex min-h-11 items-center text-sm text-muted hover:text-accent transition-colors"
               >
                 Email ↗
               </a>
@@ -272,21 +294,11 @@ export default function Hero() {
               type="button"
               onClick={() => setPaused(!paused)}
               aria-pressed={paused}
-              className="font-mono text-xs text-muted hover:text-accent transition-colors"
+              aria-label={paused ? "Resume motion" : "Pause motion"}
+              title={paused ? "Resume motion" : "Pause motion"}
+              className="-ml-2 inline-flex h-11 w-11 items-center justify-center rounded-full text-muted hover:text-accent transition-colors"
             >
-              {paused ? "Resume motion" : "Pause motion"}
-            </button>
-          )}
-          {!shouldReduceMotion && (
-            <button
-              ref={swarmButtonRef}
-              type="button"
-              onClick={() => {
-                if (!swarmRunning) void runSwarm();
-              }}
-              className="hidden md:inline font-mono text-xs text-muted hover:text-accent transition-colors underline decoration-border-strong underline-offset-4"
-            >
-              Replay the agents
+              {paused ? <Play size={15} /> : <Pause size={15} />}
             </button>
           )}
           {flat && (
@@ -294,7 +306,7 @@ export default function Hero() {
               {zoomed ? "Click another city to zoom out" : "Click New York to follow the road trip"}
             </p>
           )}
-          <AskTheMap onFly={flyTo} onActiveChange={setAskOpen} />
+          <AskTheMap onFly={flyTo} onActiveChange={setAskOpen} external={externalAsk} />
         </div>
 
         {flat && (
@@ -328,7 +340,7 @@ export default function Hero() {
               <div className="grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
                 {activeStop.entries.map((entry) => (
                   <div key={`${entry.org}-${entry.title}`} className="text-[13px] leading-snug">
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-accent-secondary mb-0.5">
+                    <span className="block font-mono text-[11px] uppercase tracking-[0.1em] text-accent-secondary mb-0.5">
                       {entry.kind}
                     </span>
                     <span className="block font-medium text-foreground">{entry.title}</span>
@@ -347,23 +359,23 @@ export default function Hero() {
           className="flex flex-col sm:flex-row flex-wrap gap-x-10 gap-y-2 border-t border-border pt-5 mt-8 lg:pt-8"
         >
           <p className="text-sm text-foreground">
-            <span className="font-mono text-[10px] uppercase tracking-widest text-accent-secondary mr-2">
+            <span className="font-mono text-[11px] uppercase tracking-widest text-accent-secondary mr-2">
               {hero.now.label}
             </span>
             {hero.now.title}
             <span className="text-muted"> · {hero.now.detail}</span>
           </p>
           <p className="text-sm text-foreground">
-            <span className="font-mono text-[10px] uppercase tracking-widest text-accent-secondary mr-2">
+            <span className="font-mono text-[11px] uppercase tracking-widest text-accent-secondary mr-2">
               {hero.recently.label}
             </span>
             {hero.recently.title}
             <span className="text-muted"> · {hero.recently.detail}</span>
           </p>
           <p className="text-sm text-foreground">
-            <span className="font-mono text-[10px] uppercase tracking-widest text-accent-secondary mr-2">FLOWN</span>
-            {flights.length} flights
-            <span className="text-muted"> · about {(Math.round(flownKm / 1000) * 1000).toLocaleString("en-US")} km</span>
+            <span className="font-mono text-[11px] uppercase tracking-widest text-accent-secondary mr-2">WON</span>
+            1st Place Overall, {win.name}
+            <span className="text-muted"> · {win.result!.replace(/^1st Place Overall, /, "")} at You.com Ground Truth</span>
           </p>
         </motion.div>
       </motion.div>

@@ -17,6 +17,7 @@ const STEP_MS = 550;
 type Props = {
   onFly: (id: JourneyStopId) => void;
   onActiveChange: (active: boolean) => void;
+  external: { text: string; nonce: number } | null;
 };
 
 function Step({ agent, children }: { agent: string; children: React.ReactNode }) {
@@ -28,11 +29,12 @@ function Step({ agent, children }: { agent: string; children: React.ReactNode })
   );
 }
 
-export default function AskTheMap({ onFly, onActiveChange }: Props) {
+export default function AskTheMap({ onFly, onActiveChange, external }: Props) {
   const shouldReduceMotion = useReducedMotion();
   const [question, setQuestion] = useState("");
   const [result, setResult] = useState<AskResult | null>(null);
   const [stepsShown, setStepsShown] = useState(0);
+  const [engaged, setEngaged] = useState(false);
   const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   const clearTimers = () => {
@@ -59,6 +61,13 @@ export default function AskTheMap({ onFly, onActiveChange }: Props) {
     ];
   };
 
+  useEffect(() => {
+    if (!external) return;
+    setQuestion(external.text);
+    run(external.text);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [external?.nonce]);
+
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     run(question);
@@ -77,7 +86,13 @@ export default function AskTheMap({ onFly, onActiveChange }: Props) {
   const keywords = result?.keywords ?? [];
 
   return (
-    <>
+    <div
+      className="contents"
+      onFocus={() => setEngaged(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setEngaged(false);
+      }}
+    >
       <form onSubmit={onSubmit} role="search" className="flex w-full items-center gap-2 lg:ml-auto lg:w-[440px]">
         <label htmlFor="ask-the-map" className="flex-none font-mono text-xs text-muted">
           Ask the map
@@ -101,7 +116,7 @@ export default function AskTheMap({ onFly, onActiveChange }: Props) {
         </button>
       </form>
 
-      {!result && (
+      {!result && (engaged || question) && (
         <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-1 lg:justify-end">
           <span className="font-mono text-[11px] text-muted">Try</span>
           {SUGGESTIONS.map((suggestion) => (
@@ -179,6 +194,6 @@ export default function AskTheMap({ onFly, onActiveChange }: Props) {
           )}
         </div>
       )}
-    </>
+    </div>
   );
 }

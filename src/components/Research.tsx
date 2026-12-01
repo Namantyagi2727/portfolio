@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ExternalLink } from "lucide-react";
-import { publications, personalInfo, type Publication } from "@/lib/data";
+import { modelCards, publications, personalInfo, type Publication } from "@/lib/data";
 import SectionLabel from "./SectionLabel";
 
 const typeLabel: Record<Publication["type"], string> = {
@@ -51,7 +51,7 @@ export default function Research() {
           <div key={group.label} className="mt-10">
             <p className="font-mono text-xs uppercase tracking-widest text-muted mb-4">{group.label}</p>
 
-            <div className="flex flex-col gap-8">
+            <div className="flex flex-col gap-6">
               {publications
                 .filter((pub) => group.types.includes(pub.type))
                 .map((pub) => {
@@ -76,7 +76,31 @@ export default function Research() {
                       </h3>
                       <p className="text-xs font-mono text-muted mb-3">{pub.publisher}</p>
 
-                      {pub.authors && <p className="text-xs text-muted mb-3 leading-relaxed">{pub.authors}</p>}
+                      {pub.authors && (pub.highlighted || isOpen) && (
+                        <p className="text-xs text-muted mb-3 leading-relaxed">{pub.authors}</p>
+                      )}
+
+                      {(() => {
+                        const card = modelCards.find((c) => c.href === pub.url);
+                        if (!card) return null;
+                        return (
+                          <dl className="mb-3 grid max-w-3xl gap-x-6 gap-y-2 text-xs leading-snug sm:grid-cols-2">
+                            {(
+                              [
+                                ["Task", card.task],
+                                ["Model", card.model],
+                                ["Data", card.data],
+                                ["Limits", card.limits],
+                              ] as const
+                            ).map(([label, value]) => (
+                              <div key={label}>
+                                <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-accent-secondary">{label}</dt>
+                                <dd className="text-muted">{value}</dd>
+                              </div>
+                            ))}
+                          </dl>
+                        );
+                      })()}
 
                       {/* Featured publication's summary always shows in full;
                           the compact list's summaries collapse to one line with
@@ -113,7 +137,9 @@ export default function Research() {
                         {pub.highlight && !pub.highlighted && (
                           <span className="text-xs font-mono text-accent-secondary">{pub.highlight}</span>
                         )}
-                        {pub.doi && <p className="text-xs font-mono text-muted">DOI: {pub.doi}</p>}
+                        {pub.doi && (pub.highlighted || isOpen) && (
+                          <p className="text-xs font-mono text-muted">DOI: {pub.doi}</p>
+                        )}
                         {pub.url && (
                           <a
                             href={pub.url}

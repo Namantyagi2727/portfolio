@@ -38,7 +38,7 @@ export default function Navbar() {
       aria-pressed={!redEye}
       aria-label="Daylight mode"
       title={redEye ? "Daylight mode" : "Red-eye mode"}
-      className="text-muted hover:text-accent transition-colors p-1"
+      className="inline-flex h-11 w-11 items-center justify-center text-muted hover:text-accent transition-colors"
     >
       {redEye ? <Sun size={15} /> : <Moon size={15} />}
     </button>
@@ -87,7 +87,7 @@ export default function Navbar() {
             GitHub ↗
           </a>
           {themeButton}
-          <kbd className="text-[10px] font-mono text-muted border border-border rounded px-1.5 py-1">⌘K</kbd>
+          <kbd className="text-[11px] font-mono text-muted border border-border rounded px-1.5 py-1">⌘K</kbd>
         </div>
 
         <div className="md:hidden flex items-center gap-2">

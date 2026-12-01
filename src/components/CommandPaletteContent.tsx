@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Command } from "cmdk";
-import { personalInfo } from "@/lib/data";
+import { journeyStops, personalInfo } from "@/lib/data";
+import { requestJourney } from "@/lib/journey-events";
 
 const SECTIONS = [
   { label: "Work", href: "#work" },
@@ -18,6 +19,13 @@ const itemClass =
 
 export default function CommandPaletteContent({ onClose }: { onClose: () => void }) {
   const router = useRouter();
+  const [query, setQuery] = useState("");
+
+  const toHero = (request: Parameters<typeof requestJourney>[0]) => {
+    onClose();
+    requestJourney(request);
+    router.push("/#hero");
+  };
 
   useEffect(() => {
     document.body.style.overflow = "hidden";
@@ -68,19 +76,40 @@ export default function CommandPaletteContent({ onClose }: { onClose: () => void
       >
         <Command.Input
           autoFocus
-          placeholder="Jump to..."
+          value={query}
+          onValueChange={setQuery}
+          placeholder="Jump to, fly to, or ask..."
           className="w-full px-4 py-3 bg-transparent text-foreground outline-none border-b border-border placeholder:text-muted"
         />
         <Command.List className="max-h-80 overflow-y-auto p-2">
-          <Command.Empty className="px-3 py-2 text-muted">No results.</Command.Empty>
-          <Command.Group heading="Sections" className="text-[10px] uppercase tracking-widest text-muted px-2 py-1">
+          {query.trim() && (
+            <Command.Item forceMount value={`ask ${query}`} onSelect={() => toHero({ ask: query.trim() })} className={itemClass}>
+              Ask the map: {query.trim()}
+            </Command.Item>
+          )}
+          <Command.Group heading="Sections" className="text-[11px] uppercase tracking-widest text-muted px-2 py-1">
             {SECTIONS.map((s) => (
               <Command.Item key={s.href} onSelect={() => go(s.href)} className={itemClass}>
                 {s.label}
               </Command.Item>
             ))}
           </Command.Group>
-          <Command.Group heading="Actions" className="text-[10px] uppercase tracking-widest text-muted px-2 py-1 mt-2">
+          <Command.Group heading="Fly to" className="text-[11px] uppercase tracking-widest text-muted px-2 py-1 mt-2">
+            {journeyStops.map((stop) => (
+              <Command.Item
+                key={stop.id}
+                value={`fly to ${stop.city} ${stop.code}`}
+                onSelect={() => toHero({ fly: stop.id })}
+                className={itemClass}
+              >
+                Fly to {stop.city}
+              </Command.Item>
+            ))}
+          </Command.Group>
+          <Command.Group heading="Actions" className="text-[11px] uppercase tracking-widest text-muted px-2 py-1 mt-2">
+            <Command.Item onSelect={() => toHero({ replay: true })} className={itemClass}>
+              Replay the agents
+            </Command.Item>
             <Command.Item onSelect={() => openLink(personalInfo.github)} className={itemClass}>
               Open GitHub
             </Command.Item>
