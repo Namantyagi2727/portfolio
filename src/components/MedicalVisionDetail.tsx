@@ -1,6 +1,6 @@
 import { caseStudies } from "@/lib/data";
 import { COVERS } from "@/lib/illustration-tokens";
-import SectionLabel from "./SectionLabel";
+import CaseStudyTicket from "./CaseStudyTicket";
 import Figure from "./Figure";
 import MedicalPipelineSchematic from "./MedicalPipelineSchematic";
 
@@ -21,10 +21,7 @@ const CURRENT_FOCUS = [
 export default function MedicalVisionDetail() {
   return (
     <article className="py-12">
-      <SectionLabel
-        label={`Case Study / ${medicalCv.caseNumber}`}
-        meta={`${medicalCv.category} · ${medicalCv.year}`}
-      />
+      <CaseStudyTicket study={medicalCv} />
 
       <h1 className="text-3xl sm:text-4xl font-medium tracking-tight text-foreground mb-6">
         {medicalCv.title}

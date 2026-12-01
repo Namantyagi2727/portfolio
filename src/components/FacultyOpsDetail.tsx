@@ -1,6 +1,6 @@
 import { caseStudies } from "@/lib/data";
 import { COVERS } from "@/lib/illustration-tokens";
-import SectionLabel from "./SectionLabel";
+import CaseStudyTicket from "./CaseStudyTicket";
 import ProjectMetric from "./ProjectMetric";
 import Figure from "./Figure";
 import FacultyOpsWorkflowIllustration from "./FacultyOpsWorkflowIllustration";
@@ -13,10 +13,7 @@ const moduleMapFigure = facultyOps.figures?.find((f) => f.id === "FIG. 09B");
 export default function FacultyOpsDetail() {
   return (
     <article className="py-12">
-      <SectionLabel
-        label={`Case Study / ${facultyOps.caseNumber}`}
-        meta={`${facultyOps.category} · ${facultyOps.year}`}
-      />
+      <CaseStudyTicket study={facultyOps} />
 
       <h1 className="text-3xl sm:text-4xl font-medium tracking-tight text-foreground mb-6">
         {facultyOps.title}

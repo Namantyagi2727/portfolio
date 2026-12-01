@@ -1,9 +1,11 @@
 import { ArrowUpRight } from "lucide-react";
 import { caseStudies } from "@/lib/data";
-import SectionLabel from "./SectionLabel";
+import CaseStudyTicket from "./CaseStudyTicket";
 import ProjectMetric from "./ProjectMetric";
 import Figure from "./Figure";
 import ExpandableDiagram from "./ExpandableDiagram";
+import { COVERS } from "@/lib/illustration-tokens";
+import PrismFailoverDemo from "./PrismFailoverDemo";
 import PrismFlowDiagram from "./PrismFlowDiagram";
 import PrismFlowSummary from "./PrismFlowSummary";
 import PrismInfraDiagram from "./PrismInfraDiagram";
@@ -17,10 +19,7 @@ const screenshotFigures = prism.figures?.filter((f) => f.kind === "screenshot") 
 export default function PrismDetail() {
   return (
     <article className="py-12">
-      <SectionLabel
-        label={`Case Study / ${prism.caseNumber}`}
-        meta={`${prism.category} · ${prism.year}`}
-      />
+      <CaseStudyTicket study={prism} />
 
       <h1 className="text-3xl sm:text-4xl font-medium tracking-tight text-foreground mb-6">
         {prism.title}
@@ -64,6 +63,10 @@ export default function PrismDetail() {
           </Figure>
         </div>
       )}
+
+      <div className="mb-12 rounded-lg p-5" style={{ background: COVERS.prism.surface }}>
+        <PrismFailoverDemo />
+      </div>
 
       {prism.metrics && prism.metrics.length > 0 && (
         <div id="benchmarks" className="mb-12 scroll-mt-24">
